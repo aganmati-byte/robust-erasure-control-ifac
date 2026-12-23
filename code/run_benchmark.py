@@ -76,7 +76,7 @@ def main(profile='standard'):
   for name,nodes in [('Chebyshev m=6',nc),('Weighted LP m=6',nw)]:
    xx=np.array([periodic_log_growth(float(a),q,nodes) for a in aa]);xx=np.where(np.isneginf(xx),np.nan,xx)
    ax.plot(aa,xx,label=name)
-  ax.axhline(0,ls='--',color='black',lw=1);ax.grid(alpha=.2);ax.set(title=f'[{lo}, {hi}] q={q}; fixed-policy exact second moments',xlabel='a',ylabel='log geometric MS multiplier / arrival');ax.legend(fontsize=8)
+  ax.axhline(0,ls='--',color='black',lw=1);ax.grid(alpha=.2);ax.set(title=f'[{lo}, {hi}] q={q}; fixed-policy exact second moments',xlabel='a',ylabel='log second-moment factor per reception');ax.legend(fontsize=8)
  fig.tight_layout();fig.savefig(out/'fig01_periodic_stability.png',dpi=180);plt.close(fig)
  # figure 2 exact stationary and periodic cost on stable fixed plants; mask infinity
  fig,axs=plt.subplots(1,3,figsize=(13,4.2),sharey=False)
